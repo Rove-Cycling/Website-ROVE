@@ -5652,9 +5652,22 @@ document.addEventListener("click", function (e) {
 </script>
 
 <script>
-document.getElementById("mobile-menu").addEventListener("click", function (e) {
-  if (e.target.closest("a")) document.querySelector("ui-collapsible.nav-wrap").open = false;
-});
+/* Menü und FAQ: funktionieren auch, falls die UI-SDK-Bausteine nicht laden (z. B. alter Browser) */
+(function () {
+  var wrap = document.querySelector(".nav-wrap"), panel = document.getElementById("mobile-menu"), btn = document.querySelector(".menu-btn");
+  function sdk(tag) { return !!customElements.get(tag); }
+  function setMenu(open) {
+    if (sdk("ui-collapsible")) { wrap.open = open; return; }
+    panel.hidden = !open; wrap.toggleAttribute("data-open", open); btn.setAttribute("aria-expanded", String(open));
+  }
+  btn.addEventListener("click", function () { if (!sdk("ui-collapsible")) setMenu(panel.hidden); });
+  panel.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", function (e) {
+    var q = e.target.closest(".faq-q"); if (!q || sdk("ui-accordion")) return;
+    var item = q.closest(".faq-item"), pan = item.querySelector("ui-accordion-panel"), open = pan.hidden;
+    pan.hidden = !open; item.toggleAttribute("data-open", open); q.setAttribute("aria-expanded", String(open));
+  });
+})();
 </script>
 <script type="module">
 /* Anmeldung Schritt für Schritt, mit UI-SDK-Bausteinen */

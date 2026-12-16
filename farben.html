@@ -14,6 +14,7 @@ body{margin:0;background:#e9e6df;color:#16161a;font-family:Mina,sans-serif;line-
 header{max-width:1200px;margin:0 auto;padding:48px 24px 8px}
 h1{font-family:"Paytone One",sans-serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0}
 header p{max-width:62ch;margin:12px 0 0;color:#45454d}
+.grp{font-family:"Paytone One",sans-serif;font-weight:400;font-size:1.4rem;margin:28px 0 -8px}
 main{max-width:1200px;margin:0 auto;padding:24px;display:grid;gap:28px}
 .v{background:#fff;border:1px solid rgba(0,0,0,.1);display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
 @media(min-width:900px){.v{grid-template-columns:320px minmax(0,1fr)}}
@@ -47,10 +48,16 @@ var V = [
   ["v1", "Variante 1 · Charcoal & Blush", "Dunkles Charcoal mit zartem Blush für Buttons, Akzente und Preise. Helle Abschnitte in warmem Weiß.", [["#2B2D42","Charcoal"],["#F4ACB7","Blush"],["#f7f2f0","Hell"],["#a8455c","Blush dunkel (Text auf Hell)"]]],
   ["v2", "Variante 2 · Rust & Powder Blue", "Helle Variante: Powder Blue als Grund, Rust für Buttons und Akzente, weiße Abschnitte dazwischen.", [["#BDE0FE","Powder Blue"],["#BC4749","Rust"],["#f7fbff","Weiß"],["#1d2a3a","Text"]]],
   ["v3", "Variante 3 · Petrol & Aged Paper", "Petrol als Grund, Aged Paper für Buttons und helle Abschnitte. Ruhig, zweifarbig, fast wie gedruckt.", [["#123B46","Petrol"],["#E9E0CB","Aged Paper"],["#0d2e37","Petrol tief"]]],
-  ["v4", "Variante 4 · Ink Navy & Muted Coral", "Tiefes Ink Navy mit Muted Coral für Buttons, Akzente und Preise. Nah am Original, aber weicher.", [["#1B2434","Ink Navy"],["#D98878","Muted Coral"],["#f4efe9","Hell"],["#9e4a3a","Coral dunkel (Text auf Hell)"]]]
+  ["v4", "Variante 4 · Ink Navy & Muted Coral", "Tiefes Ink Navy mit Muted Coral für Buttons, Akzente und Preise. Nah am Original, aber weicher.", [["#1B2434","Ink Navy"],["#D98878","Muted Coral"],["#f4efe9","Hell"],["#9e4a3a","Coral dunkel (Text auf Hell)"]]],
+  ["k1", "Vorschlag A · Harzer Tanne", "Tiefes Tannengrün mit dem Gold aus eurem Logo für Buttons und Akzente, Creme für helle Abschnitte. Wald, Anstieg, Vereinsstolz.", [["#17322A","Tanne"],["#C9A227","Logo-Gold"],["#F1EEE6","Logo-Creme"],["#7A5E0E","Gold dunkel (Text auf Hell)"]]],
+  ["k2", "Vorschlag B · Fachwerk", "Aus der Quedlinburger Altstadt: Schiefergrau, Ziegelrot für Buttons, Ocker als Akzent, Kalkweiß für helle Abschnitte.", [["#23272E","Schiefer"],["#A8402F","Ziegel"],["#D3A04A","Ocker"],["#F3EFE6","Kalkweiß"]]],
+  ["k3", "Vorschlag C · Maillot Jaune", "Anthrazit mit dem Gelb des Spitzenreiter-Trikots. Laut, sportlich, sofort als Radsport erkennbar.", [["#17171A","Anthrazit"],["#F5C400","Trikot-Gelb"],["#E9E4D8","Creme"],["#6E5600","Gelb dunkel (Text auf Hell)"]]],
+  ["k4", "Vorschlag D · Bergtrikot (hell)", "Helle Seite in Weiß mit Rot wie das gepunktete Bergtrikot, dazu Navy-Abschnitte. Frisch und gut lesbar bei Sonne.", [["#FAF8F4","Weiß"],["#C8102E","Bergtrikot-Rot"],["#1E2A44","Navy"],["#1B1B1F","Text"]]],
+  ["k5", "Vorschlag E · Bodetal", "Petrol wie die Bode im Bodetal, Kupfer für Buttons, Sand für Akzente und helle Abschnitte. Ruhig und regional.", [["#0F3B4A","Bode-Petrol"],["#E39A63","Kupfer"],["#E9C9A6","Sand"],["#EFE7DA","Hell"]]]
 ];
 var main = document.getElementById("liste");
 V.forEach(function (v) {
+  if (v[0] === "v1" || v[0] === "k1") { var hd = document.createElement("h2"); hd.className = "grp"; hd.textContent = v[0] === "v1" ? "Deine Kombinationen" : "Vorschläge von Claude"; main.appendChild(hd); }
   var url = "index.html?farbe=" + v[0];
   var el = document.createElement("section"); el.className = "v"; el.setAttribute("aria-labelledby", "t-" + v[0]);
   el.innerHTML =

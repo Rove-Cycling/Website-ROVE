@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Farbvarianten – RØVE Cycling</title>
+<style>
+@font-face{font-family:"Paytone One";font-weight:400;font-display:swap;src:url(fonts/paytone-one-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Mina";font-weight:400;font-display:swap;src:url(fonts/mina-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Mina";font-weight:700;font-display:swap;src:url(fonts/mina-700-latin.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e6df;color:#16161a;font-family:Mina,sans-serif;line-height:1.5}
+header{max-width:1200px;margin:0 auto;padding:48px 24px 8px}
+h1{font-family:"Paytone One",sans-serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0}
+header p{max-width:62ch;margin:12px 0 0;color:#45454d}
+main{max-width:1200px;margin:0 auto;padding:24px;display:grid;gap:28px}
+.v{background:#fff;border:1px solid rgba(0,0,0,.1);display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+@media(min-width:900px){.v{grid-template-columns:320px minmax(0,1fr)}}
+.info{padding:24px;display:flex;flex-direction:column;gap:14px}
+.info h2{font-family:"Paytone One",sans-serif;font-weight:400;font-size:1.6rem;line-height:1.1;margin:0}
+.info p{margin:0;color:#45454d}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.sw li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;color:#45454d;width:70px;text-align:center}
+.sw span{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btns a{display:inline-block;padding:10px 14px;font-weight:700;text-decoration:none;border:1.5px solid #16161a;color:#16161a}
+.btns a:first-child{background:#16161a;color:#fff}
+.btns a:focus-visible{outline:3px solid #c8102e;outline-offset:2px}
+.prev{position:relative;background:#ddd;display:flex;gap:12px;padding:12px;align-items:flex-start;overflow:hidden}
+.frame{position:relative;overflow:hidden;flex:none;border:1px solid rgba(0,0,0,.15);background:#fff}
+.frame iframe{border:0;transform-origin:0 0;pointer-events:none;display:block}
+.desk{width:576px;height:360px}.desk iframe{width:1440px;height:900px;transform:scale(.4)}
+.mob{width:156px;height:338px}.mob iframe{width:390px;height:844px;transform:scale(.4)}
+@media(max-width:899px){.desk{display:none}.prev{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Farbvarianten zum Vergleichen</h1>
+  <p>Jede Variante zeigt eure echte Website mit anderen Farben. „Ansehen“ öffnet sie in voller Größe. Dort könnt ihr unten links zwischen allen Varianten wechseln. Die öffentliche Website bleibt unverändert, bis ihr euch entscheidet.</p>
+</header>
+<main id="liste"></main>
+<script>
+var V = [
+  ["original", "Original", "Navy, Rennrot und Gold: der aktuelle Stand, zum Vergleich.", [["#0e1b33","Navy"],["#bd1f3d","Rennrot"],["#c9a227","Gold"],["#ebe6dc","Papier"]]],
+  ["v1", "Variante 1 · Charcoal & Blush", "Dunkles Charcoal mit zartem Blush für Buttons, Akzente und Preise. Helle Abschnitte in warmem Weiß.", [["#2B2D42","Charcoal"],["#F4ACB7","Blush"],["#f7f2f0","Hell"],["#a8455c","Blush dunkel (Text auf Hell)"]]],
+  ["v2", "Variante 2 · Rust & Powder Blue", "Helle Variante: Powder Blue als Grund, Rust für Buttons und Akzente, weiße Abschnitte dazwischen.", [["#BDE0FE","Powder Blue"],["#BC4749","Rust"],["#f7fbff","Weiß"],["#1d2a3a","Text"]]],
+  ["v3", "Variante 3 · Petrol & Aged Paper", "Petrol als Grund, Aged Paper für Buttons und helle Abschnitte. Ruhig, zweifarbig, fast wie gedruckt.", [["#123B46","Petrol"],["#E9E0CB","Aged Paper"],["#0d2e37","Petrol tief"]]],
+  ["v4", "Variante 4 · Ink Navy & Muted Coral", "Tiefes Ink Navy mit Muted Coral für Buttons, Akzente und Preise. Nah am Original, aber weicher.", [["#1B2434","Ink Navy"],["#D98878","Muted Coral"],["#f4efe9","Hell"],["#9e4a3a","Coral dunkel (Text auf Hell)"]]]
+];
+var main = document.getElementById("liste");
+V.forEach(function (v) {
+  var url = "index.html?farbe=" + v[0];
+  var el = document.createElement("section"); el.className = "v"; el.setAttribute("aria-labelledby", "t-" + v[0]);
+  el.innerHTML =
+    '<div class="info"><h2 id="t-' + v[0] + '">' + v[1] + '</h2><p>' + v[2] + '</p><ul class="sw">' +
+    v[3].map(function (c) { return '<li><span style="background:' + c[0] + '"></span>' + c[1] + '</li>'; }).join("") +
+    '</ul><div class="btns"><a href="' + url + '">Ansehen</a><a href="' + url + '#kontakt">Formular ansehen</a></div></div>' +
+    '<div class="prev" aria-hidden="true"><div class="frame desk"><iframe loading="lazy" tabindex="-1" title="" src="' + url + '&ohneleiste"></iframe></div>' +
+    '<div class="frame mob"><iframe loading="lazy" tabindex="-1" title="" src="' + url + '&ohneleiste"></iframe></div></div>';
+  main.appendChild(el);
+});
+</script>
+</body>
+</html>

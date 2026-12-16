@@ -5304,6 +5304,58 @@ ui-input,ui-textarea,ui-number-input,ui-number-input-group,ui-number-input-contr
 .fs-chip-s,.fs-label{color:var(--muted-foreground)}
 html{text-rendering:optimizeLegibility}
 </style>
+<style>
+/* Farb-Testvarianten: nur aktiv mit ?farbe=… in der Adresse (siehe farben.html) */
+html[data-farbe="v1"]{--navy:#2B2D42;--navy-deep:#222334;--background:#2B2D42;--card:#34364e;--foreground:#f7f2f0;--muted-foreground:#c9c6d3;--primary:#F4ACB7;--primary-foreground:#2B2D42;--gold:#F4ACB7;--paper:#f7f2f0;--paper-foreground:#2B2D42;--border:rgba(255,255,255,.13)}
+html[data-farbe="v1"] .chapter{color:#F4ACB7}
+html[data-farbe="v1"] .on-paper .chapter,html[data-farbe="v1"] .on-paper .text-primary{color:#a8455c}
+html[data-farbe="v2"]{--navy:#BDE0FE;--navy-deep:#aed6fb;--background:#BDE0FE;--card:#d4ebff;--foreground:#1d2a3a;--muted-foreground:#3d4f63;--primary:#BC4749;--primary-foreground:#ffffff;--gold:#9c3436;--paper:#f7fbff;--paper-foreground:#1d2a3a;--border:rgba(29,42,58,.16);--input:rgba(29,42,58,.22)}
+html[data-farbe="v2"] .chapter{color:#9c3436}
+html[data-farbe="v2"] .on-paper{--border:rgba(29,42,58,.14);--muted-foreground:#4a5a6c}
+html[data-farbe="v2"] .on-paper .chapter,html[data-farbe="v2"] .on-paper .text-primary{color:#BC4749}
+html[data-farbe="v3"]{--navy:#123B46;--navy-deep:#0d2e37;--background:#123B46;--card:#184855;--foreground:#F4EFE3;--muted-foreground:#c3cdc9;--primary:#E9E0CB;--primary-foreground:#123B46;--gold:#E9E0CB;--paper:#E9E0CB;--paper-foreground:#123B46;--border:rgba(233,224,203,.16)}
+html[data-farbe="v3"] .chapter{color:#E9E0CB}
+html[data-farbe="v3"] .on-paper{--border:rgba(18,59,70,.16);--muted-foreground:#3c5a62}
+html[data-farbe="v3"] .on-paper .chapter,html[data-farbe="v3"] .on-paper .text-primary{color:#123B46}
+html[data-farbe="v4"]{--navy:#1B2434;--navy-deep:#141b27;--background:#1B2434;--card:#232e42;--foreground:#f6f1ec;--muted-foreground:#c2c7d0;--primary:#D98878;--primary-foreground:#1B2434;--gold:#D98878;--paper:#f4efe9;--paper-foreground:#1B2434;--border:rgba(255,255,255,.12)}
+html[data-farbe="v4"] .chapter{color:#D98878}
+html[data-farbe="v4"] .on-paper .chapter,html[data-farbe="v4"] .on-paper .text-primary{color:#9e4a3a}
+html[data-farbe] .bg-background,html[data-farbe] .bg-navy-deep .bg-card{background-color:var(--card)!important}
+html[data-farbe] header .rove-logo-svg path[fill="#111111"]{fill:var(--foreground)}
+html[data-farbe] footer .rove-logo-svg path[fill="#111111"]{fill:var(--paper-foreground)}
+html[data-farbe="v3"] .on-paper .btn-race{background:#123B46;color:#E9E0CB;border-color:#123B46}
+html[data-farbe="v1"] .on-paper .btn-race{background:#2B2D42;color:#F4ACB7}
+html[data-farbe="v4"] .on-paper .btn-race{background:#1B2434;color:#D98878}
+html[data-farbe="v1"] .on-paper .section-title:before{background:#a8455c}
+html[data-farbe="v3"] .on-paper .section-title:before{background:#123B46}
+html[data-farbe="v4"] .on-paper .section-title:before{background:#9e4a3a}
+html[data-farbe] .fs-pop{background:var(--card);color:var(--foreground)}
+.farbe-switch{position:fixed;left:12px;bottom:12px;z-index:90;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;max-width:calc(100vw - 24px);padding:6px;background:rgba(0,0,0,.78);color:#fff;font:600 12px/1 var(--font-sans);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.farbe-switch a{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:4px;color:#fff;text-decoration:none}
+.farbe-switch a[aria-current]{background:#fff;color:#111}
+.farbe-switch i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.farbe-switch a{white-space:nowrap}
+@media (max-width:640px){.farbe-switch{left:8px;bottom:8px;max-width:calc(100vw - 16px)}.farbe-switch a{padding:8px}.farbe-switch a:not([aria-current]) span{display:none}.farbe-switch i{width:18px;height:18px}}
+</style>
+<script>
+(function () {
+  var f = new URLSearchParams(location.search).get("farbe");
+  if (!f) return;
+  if (f !== "original") document.documentElement.setAttribute("data-farbe", f);
+  var list = [["original", "Original", "#0e1b33"], ["v1", "1 Charcoal & Blush", "#F4ACB7"], ["v2", "2 Rust & Powder Blue", "#BC4749"], ["v3", "3 Petrol & Aged Paper", "#123B46"], ["v4", "4 Ink Navy & Coral", "#D98878"]];
+  addEventListener("DOMContentLoaded", function () {
+    if (new URLSearchParams(location.search).has("ohneleiste")) return;
+    var bar = document.createElement("nav"); bar.className = "farbe-switch"; bar.setAttribute("aria-label", "Farbvariante");
+    list.forEach(function (t) {
+      var a = document.createElement("a"); a.href = "?farbe=" + t[0] + location.hash;
+      a.innerHTML = '<i style="background:' + t[2] + '"></i><span>' + t[1] + '</span>'; a.setAttribute("aria-label", t[1]); a.title = t[1];
+      if (t[0] === f) a.setAttribute("aria-current", "true");
+      bar.appendChild(a);
+    });
+    document.body.appendChild(bar);
+  });
+})();
+</script>
 <script type="module" src="vendor/ui-sdk/web.js"></script>
 </head>
 <body>
@@ -5314,7 +5366,7 @@ html{text-rendering:optimizeLegibility}
 (function () {
   var box = document.getElementById("rove-intro"); if (!box) return;
   var root = document.documentElement, done = false;
-  var seen = /^#\//.test(location.hash);   /* direkt auf Impressum/Datenschutz: kein Intro */
+  var seen = /^#\//.test(location.hash) || /[?&]farbe=/.test(location.search);   /* direkt auf Impressum/Datenschutz: kein Intro */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function finish() {
     if (done) return; done = true;

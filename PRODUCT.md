@@ -42,7 +42,7 @@ RØVE Cycling is a road-cycling club (Radsportverein) founded in 2026 in Quedlin
   - Fixed training days and times are about to be set (not yet published).
   - Race calendar for the 2027 season is not yet known.
   - A club jersey is planned; partners are meant to appear on it. Not available yet.
-  - The site currently promises "Vereins-Streetwear zum Mitgliederpreis", but the shop has **no member price** yet. Unresolved: either introduce one or remove the promise.
+  - There is **no member price** in the shop; the website no longer promises one (removed 2026-12-21 at the club's request).
 
 ## Brand Commitments
 
@@ -56,7 +56,7 @@ RØVE Cycling is a road-cycling club (Radsportverein) founded in 2026 in Quedlin
 
 - Real: membership fees, FAQ answers, contact (rove-cycling@outlook.de), Instagram and Strava links, partner Hotelpark Bodetal, merch products and prices from the Shopify shop.
 - **Coming soon:** real photos of rides and members; fixed training times.
-- **Absent — do not fabricate:** member testimonials, member counts, race results, race dates, jersey designs, sponsor names beyond Hotelpark Bodetal, any member discount.
+- **Absent — do not fabricate:** member testimonials, member counts, race results, race dates, jersey designs, sponsor names beyond Hotelpark Bodetal, any member discount, "most popular" claims.
 
 ## Product Principles
 

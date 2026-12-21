@@ -1,0 +1,1 @@
+- "Base" (Clubkarte, Trainingstext) is intentional cycling jargon; do not flag it as an anglicism.

@@ -49,7 +49,7 @@ RØVE Cycling is a road-cycling club (Radsportverein) founded in 2026 in Quedlin
 - Name is always written **RØVE** (with Ø); full name "RØVE Cycling".
 - Logo: horizontal wordmark "RØVE | CYCLING" (`assets/logo/rove-horizontal-fuer-dunkel.svg`); favicon is the Ø.
 - Language: German, informal "du", gender-inclusive forms (Einsteiger:innen).
-- Voice: plain, friendly, encouraging. Key promises: "Niemand wird stehen gelassen", "Rennen fahren? Kannst du – musst du nicht."
+- Voice: plain, friendly, encouraging. Cycling-scene terms are intentional: "Base" for the home terrain (the Harz) stays, it is how riders talk. Key promises: "Niemand wird stehen gelassen", "Rennen fahren? Kannst du – musst du nicht."
 - Founding partner: Hotelpark Bodetal, Thale (logo supplied by the club).
 
 ## Evidence on Hand

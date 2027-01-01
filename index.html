@@ -5597,7 +5597,7 @@ function hint(st, bad) {
   clearErr();
   var txt = st.querySelector("ui-radio-group") ? "Bitte wähl eine Antwort aus." : "Bitte füll alle Felder aus.";
   if (bad.some(function (el) { return el.localName === "ui-date-input" && el.getAttribute("data-empty") === null; })) txt = "Bitte gib ein gültiges Geburtsdatum ein (TT.MM.JJJJ).";
-  if (bad.some(function (el) { return el.type === "email" && el.value; })) txt = "Bitte gib eine gültige E-Mail-Adresse ein.";
+  var badMail = bad.filter(function (el) { return el.type === "email" && el.value; })[0]; if (badMail) txt = (badMail.validity && badMail.validity.customError && badMail.validationMessage) || "Bitte gib eine gültige E-Mail-Adresse ein.";
   var anchor = st.querySelector("ui-radio-group, .fs-fields, label, input, ui-date-input") || st.lastElementChild;
   anchor.insertAdjacentHTML("beforebegin", '<p class="form-err" role="alert"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6"/><path d="M12 17h.01"/></svg><span>' + txt + "</span></p>");
   st.classList.remove("needs-answer"); void st.offsetWidth; st.classList.add("needs-answer");
@@ -5695,6 +5695,30 @@ form.addEventListener("submit", function (e) {
   }
 });
 applyPath(); show(0, 1); sync();
+</script>
+<script>
+/* Strengere Prüfung der E-Mail-Adresse in allen Formularen */
+(function () {
+  var fake = /^(example|beispiel)\.(com|org|net|de)$|^(test|testing|domain|email|mail-?test|abc|asdf|xyz)\.(de|com|net|org)$|^(test|localhost)$/i;
+  var trash = /(^|\.)(mailinator\.com|yopmail\.com|10minutemail\.(com|net|de)|guerrillamail\.(com|de|net|org)|sharklasers\.com|trash-?mail\.(com|de)|wegwerfmail\.(de|net|org)|temp-?mail\.(org|io|de)|spambog\.(com|de)|einrot\.com|dispostable\.com|maildrop\.cc)$/i;
+  var typos = { "gmial.com":"gmail.com","gmai.com":"gmail.com","gmail.co":"gmail.com","gmal.com":"gmail.com","gmail.de":"gmail.com","gmx.dee":"gmx.de","gmx.d":"gmx.de","gmx.com.de":"gmx.de","web.d":"web.de","web.dee":"web.de","wed.de":"web.de","outlok.de":"outlook.de","outlook.dee":"outlook.de","outlok.com":"outlook.com","hotmial.com":"hotmail.com","hotmal.com":"hotmail.com","hotmail.de.de":"hotmail.de","t-onlin.de":"t-online.de","tonline.de":"t-online.de","t-online.d":"t-online.de","yahoo.d":"yahoo.de","icloud.de":"icloud.com","iclod.com":"icloud.com" };
+  var shape = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+  function check(el) {
+    var v = (el.value || "").trim(), msg = "";
+    if (v) {
+      var dom = v.split("@").pop().toLowerCase(), local = v.split("@")[0].toLowerCase();
+      if (!shape.test(v) || /\.\./.test(v)) msg = "Bitte gib eine vollständige E-Mail-Adresse ein, z. B. name@web.de.";
+      else if (typos[dom]) msg = "Meintest du " + v.split("@")[0] + "@" + typos[dom] + "?";
+      else if (fake.test(dom) || /^(test|asdf|abc|xxx|keine|none|no|nix)$/.test(local) && /^(test|example|beispiel)\./.test(dom)) msg = "Bitte gib deine echte E-Mail-Adresse ein, damit wir dir antworten können.";
+      else if (trash.test(dom)) msg = "Bitte nutze keine Wegwerf-Adresse, damit wir dich erreichen können.";
+    }
+    el.setCustomValidity(msg);
+  }
+  document.querySelectorAll('input[type="email"]').forEach(function (el) {
+    ["input", "change", "blur"].forEach(function (t) { el.addEventListener(t, function () { check(el); }); });
+    check(el);
+  });
+})();
 </script>
 </body>
 </html>

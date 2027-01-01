@@ -5458,7 +5458,7 @@ var Lc=Object.defineProperty;var Ic=e=>{throw TypeError(e)};var jy=(e,t,n)=>t in
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); st.style.color = ""; st.textContent = "Bitte füll alle Pflichtfelder aus und bestätige die Datenschutzerklärung."; return; }
     var fd = new FormData(form);
-    fd.append("access_key", "30188638-5edb-419a-92b9-8ae9a0abd84d");
+    fd.append("access_key", "7f58678f-ae23-40b9-8725-f787dcb37c8a");
     fd.append("subject", "Neue Partneranfrage – RØVE Cycling: " + (fd.get("paket") || "") + " – " + (fd.get("firma") || ""));
     fd.append("from_name", "RØVE Cycling Website");
     if (fd.get("email")) fd.append("replyto", fd.get("email"));
@@ -5660,7 +5660,7 @@ form.addEventListener("submit", function (e) {
   var list = steps();
   for (var k = 0; k < list.length; k++) { var bad = invalid(list[k]); if (bad.length) { show(k, -1); hint(list[k], bad); return; } }
   var fd = new FormData(form);
-  fd.append("access_key", "30188638-5edb-419a-92b9-8ae9a0abd84d");
+  fd.append("access_key", "7f58678f-ae23-40b9-8725-f787dcb37c8a");
   fd.append("subject", "Neue Mitgliedsanfrage – RØVE Cycling");
   fd.append("from_name", "RØVE Cycling Website");
   if (fd.get("email")) fd.append("replyto", fd.get("email"));

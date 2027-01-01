@@ -1,0 +1,7 @@
+# RØVE Cycling – www.rove-cycling.de
+User-agent: *
+Allow: /
+Disallow: /statistik/
+Disallow: /anfragen/
+
+Sitemap: https://www.rove-cycling.de/sitemap.xml
